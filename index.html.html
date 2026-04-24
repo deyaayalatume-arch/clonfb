@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #165ec9;
+        }
+
+        .link {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h2>Iniciar Sesión</h2>
+    <form onsubmit="return validar()">
+        <input type="text" id="usuario" placeholder="Correo o usuario">
+        <input type="password" id="clave" placeholder="Contraseña">
+        <button type="submit">Entrar</button>
+    </form>
+    <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+</div>
+
+<script>
+function validar() {
+    var user = document.getElementById("usuario").value;
+    var pass = document.getElementById("clave").value;
+
+    if (user === "" || pass === "") {
+        alert("Por favor completa todos los campos");
+        return false;
+    }
+
+    if (user === "admin" && pass === "1234") {
+        alert("Bienvenido " + user);
+    } else {
+        alert("Datos incorrectos");
+    }
+
+    return false; // evita recargar la página
+}
+</script>
+
+</body>
+</html>
